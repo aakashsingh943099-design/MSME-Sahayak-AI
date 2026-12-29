@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Government Interface Navigator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="shell">
+        <aside class="sidebar">
+            <div class="brand"><span>GI</span><div><strong>Government Interface</strong><small>MSME navigator</small></div></div>
+            <p class="demo-label">DEMO TASK</p>
+            <h2 id="task-name">Udyam Registration Readiness</h2>
+            <div class="progress-track"><div id="progress" class="progress"></div></div>
+            <div id="checklist" class="checklist"></div>
+            <div class="authority-note"><strong>Authority boundary</strong><br>This tool prepares a mock readiness pack. It does not submit applications or certify eligibility or approval.</div>
+        </aside>
+
+        <section class="workspace">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">GUIDED REGULATORY JOURNEY</p>
+                    <h1 id="current-title">Business name and address</h1>
+                </div>
+                <div class="topbar-controls">
+                    <label class="design-picker">Design
+                        <select id="design-select" aria-label="Choose interface design">
+                            <option value="civic">Civic Teal</option>
+                            <option value="ey">EY Growth</option>
+                            <option value="indigo">Digital Indigo</option>
+                            <option value="saffron">Saffron Khadi</option>
+                            <option value="midnight">Midnight Console</option>
+                            <option value="minimal">Minimal Paper</option>
+                        </select>
+                    </label>
+                    <label class="language">Language
+                        <select id="language">
+                            <option value="hi-IN">Hindi</option>
+                            <option value="en-IN">English</option>
+                            <option value="hi-Latn-IN">Hinglish</option>
+                        </select>
+                    </label>
+                </div>
+            </header>
+
+            <div class="capture-grid">
+                <section class="panel conversation">
+                    <div class="panel-heading"><span>Conversation</span><span id="status" class="status">Ready</span></div>
+                    <div id="messages" class="messages" aria-live="polite">
+                        <div class="message assistant">Namaste. Bataiye: business name aur address kya hai? / Please share the business name and address.</div>
+                    </div>
+                    <form id="message-form" class="composer">
+                        <textarea id="message" rows="2" placeholder="Bolkar ya type karke observation add karein..." required></textarea>
+                        <button id="mic" type="button" class="icon-button" title="Start voice input" aria-label="Start voice input">Mic</button>
+                        <button type="submit">Send</button>
+                    </form>
+                </section>
+
+                <section class="panel evidence">
+                    <div class="panel-heading"><span>Evidence</span></div>
+                    <label class="upload" for="file">
+                        <strong>Add photo or PDF</strong>
+                        <small>Image quality and document text are checked</small>
+                    </label>
+                    <input id="file" type="file" accept="image/jpeg,image/png,image/webp,application/pdf">
+                    <div id="evidence-list" class="evidence-list"></div>
+                </section>
+            </div>
+
+            <section class="panel issues-panel">
+                <div class="panel-heading"><span>Unresolved issues</span><span id="issue-count" class="count">0</span></div>
+                <div id="issues" class="issues"><p>No unresolved issues detected.</p></div>
+            </section>
+
+            <section class="panel requirements-panel">
+                <div class="panel-heading"><span>Requirement status</span></div>
+                <div id="requirements" class="requirements"></div>
+            </section>
+
+            <div class="actions">
+                <button id="report" type="button" disabled>Generate PDF dossier</button>
+            </div>
+        </section>
+    </main>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
